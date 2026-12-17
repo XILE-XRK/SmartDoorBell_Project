@@ -16,23 +16,33 @@ void setup() {
   int event_num;
   unsigned long rytec = micros();
   unsigned long neldi = 0;
+  
+
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
   int norda = 0,possible_motion = 0,orla = 0,nela = 0,status = 0;
-  double Rng_Sns = digitalRead(range_sensor);
-  //Mic_Sns = digitalRead(Mic_Input_pin);
-  int Heat_Sns = digitalRead(heat_sensor_pin);
+  // put your main code here, to run repeatedly:
   double range = 0.0;
+  digitalWrite(trigger_pin,LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigger_pin,HIGH);
+  delayMicroseconds(11);
+  digitalWrite(trigger_pin,LOW);
+  range = pulseIn(echo_pin, HIGH, 30000);
+  int Heat_Sns = digitalRead(heat_sensor_pin);
+
   if(Heat_Sns ==  HIGH){
 
     if(range < 10){
       status = 1;//For motion confirmation post heat sensor reading
-      
+      if(status == 1){
+        printf("Motion confirmed");//proc camera call
+
+      }
     }
     else{
-      
+      printf("Motion not detected");
     }
   }
   else{
@@ -41,3 +51,4 @@ void loop() {
 //We need to evaluate the values from the sensors against a baseline, to pick the best action given a reached condition
 //In this case, If any of the sensors 
 }
+
