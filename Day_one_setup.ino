@@ -10,6 +10,9 @@ void setup() {
   // put your setup code here, to run once:
   pinMode(heat_sensor_pin,INPUT);
   pinMode(range_sensor,INPUT);
+  pinMode(trigger_pin,OUTPUT);
+  pinMode(echo_pin,INPUT);
+  pinMode(error_pin,INPUT);
   //pinMode(Mic_Input_pin,INPUT);
   int start_sec,start_micro;
   int end_sec,end_micro;
@@ -30,11 +33,12 @@ void loop() {
   delayMicroseconds(11);
   digitalWrite(trigger_pin,LOW);
   range = pulseIn(echo_pin, HIGH, 30000);
+  range = (range * 0.0343) / 2;
   int Heat_Sns = digitalRead(heat_sensor_pin);
 
   if(Heat_Sns ==  HIGH){
-
-    if(range < 10){
+    
+    if(range < 200){
       status = 1;//For motion confirmation post heat sensor reading
       if(status == 1){
         printf("Motion confirmed");//proc camera call
