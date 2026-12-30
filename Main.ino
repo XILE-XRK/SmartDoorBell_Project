@@ -1,10 +1,9 @@
 #include <stdio.h>
 #include <WiFiS3.h>
-#define heat_sensor_pin 999
-#define range_sensor 999
+#define heat_sensor_pin 13
 #define error_pin 999//To be used if needed 
-#define trigger_pin 999
-#define echo_pin 999
+#define trigger_pin 10
+#define echo_pin 9
 const char* wifi = "";
 const char* pass = "";
 const char* Web_Path ="" 
