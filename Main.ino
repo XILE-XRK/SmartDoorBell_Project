@@ -6,8 +6,8 @@
 #define echo_pin 9
 const char* wifi = "";
 const char* pass = "";
-const char* Web_Path ="" 
-const char* Str_Lnk = ""
+const char* Web_Path ="";
+const char* Str_Lnk = "";
 //#define Mic_Input_pin 999
 void setup() {
   // put your setup code here, to run once:
